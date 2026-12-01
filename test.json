@@ -930,7 +930,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -1111,7 +1116,8 @@
             "recommended_card",
             "direct_single",
             "direct_detail"
-          ]
+          ],
+          "visualRowContainers": true
         },
         "com.tmapmobility.drive.driver": {
           "enabled": true,
@@ -1241,7 +1247,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -1489,7 +1500,18 @@
               "destinationHeaderId": "header3",
               "minVisibleHeight": 45
             },
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -1830,7 +1852,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2093,7 +2120,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2325,7 +2357,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2436,7 +2473,8 @@
             "originLabelPrefix": "출 ",
             "destinationLabelPrefix": "도 ",
             "displaySeparator": " · "
-          }
+          },
+          "visualRowContainers": true
         },
         "dev.viperlab.ninjamock.tmap": {
           "enabled": true,
@@ -2566,7 +2604,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2764,7 +2807,18 @@
               "amount",
               "distance"
             ],
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -3060,7 +3114,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3272,7 +3331,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3476,7 +3540,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3752,7 +3821,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -4017,7 +4091,18 @@
               "destinationHeaderId": "header3",
               "minVisibleHeight": 45
             },
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -4347,7 +4432,18 @@
               "destinationHeaderId": "header3",
               "minVisibleHeight": 45
             },
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -4688,7 +4784,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -5056,5 +5157,5 @@
     "manualLimit": 10,
     "periodFactor": 60
   },
-  "version": "1.0.189"
+  "version": "1.0.202"
 }
