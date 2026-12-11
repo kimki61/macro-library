@@ -108,7 +108,7 @@
         "type": "group",
         "label": "분할 화면 시간당 효율 표시",
         "collapsedByDefault": true,
-        "help": "시간당 효율과 네 가지 추가 안내의 화면 표시 여부를 설정합니다. 예: 효율 수치만 켜고 예상시간·지역정보 부족 문구는 모두 끌 수 있습니다. 계산과 실행 조건은 변경하지 않습니다.",
+        "help": "분할 화면 시간당 효율과 예상 도착시간, 법정동 표시 여부를 설정합니다. 표시를 끄더라도 설정된 계산은 유지됩니다.",
         "uiSection": "hourly_display"
       },
       {
@@ -121,14 +121,14 @@
       {
         "type": "group",
         "label": "이동시간 및 우선순위",
-        "help": "전국 이동시간 DB와 우선 지역 조건을 확인합니다. 예: 도착지에 ‘옥정’이 있으면 우선 지역으로 검토. DB 설치·활성화와 정확한 주소 판별은 별도입니다."
+        "help": "출발지까지의 앱 표시 거리와 1km당 이동시간을 적용합니다. 지역 DB 및 차량 이동속도와 보정계수는 도로명주소 탭에서 설정합니다."
       },
       {
         "type": "number",
         "id": "travel_minutes_per_km",
         "label": "1km당 이동시간(분)",
         "default": 0,
-        "help": "거리 기반의 예비 계산에 사용할 1km당 분 단위 시간을 입력합니다. 예: 1km당 3분이면 5km를 15분으로 환산합니다. 전국 V2 이동시간 DB가 우선 적용되는 경로는 이 값으로 덮어쓰지 않습니다."
+        "help": "앱이 제공하는 현재 위치에서 출발지까지의 거리(km)에 곱하는 이동시간입니다. 예: 1km당 3분, 5km이면 15분. 출발지에서 도착지까지의 차량 이동시간과 별도로 합산합니다."
       },
       {
         "type": "text",
@@ -139,9 +139,59 @@
       },
       {
         "type": "group",
+        "label": "카카오",
+        "collapsedByDefault": true
+      },
+      {
+        "type": "switch",
+        "id": "address_a_conversion",
+        "label": "도로명 → 법정동 변환",
+        "default": true,
+        "help": "도로명·역·법정구역 변환 및 중복주소 판별을 함께 사용합니다. 모든 프로필의 해당 앱 계열에 즉시 저장됩니다. 전체 지역주소 인식 OFF이면 실행되지 않습니다.",
+        "addressFeature": "conversion",
+        "addressPackages": [
+          "com.kakao.wheel.driver",
+          "dev.viperlab.ninjamock.kakao"
+        ]
+      },
+      {
+        "type": "group",
+        "label": "티맵",
+        "collapsedByDefault": true
+      },
+      {
+        "type": "switch",
+        "id": "address_b_conversion",
+        "label": "도로명 → 법정동 변환",
+        "default": true,
+        "help": "도로명·역·법정구역 변환 및 중복주소 판별을 함께 사용합니다. 모든 프로필의 해당 앱 계열에 즉시 저장됩니다. 전체 지역주소 인식 OFF이면 실행되지 않습니다.",
+        "addressFeature": "conversion",
+        "addressPackages": [
+          "com.tmapmobility.drive.driver",
+          "dev.viperlab.ninjamock.securetmap",
+          "dev.viperlab.ninjamock.tmap"
+        ]
+      },
+      {
+        "type": "group",
         "label": "콜마너",
         "help": "해당 외부 규칙에 정의된 유형별 허용과 수수료·고정비 차감 설정입니다. 예: 예약 OFF, 경유 OFF. 자체 소요시간이 표시되는 앱은 그 시간을 사용하며 다른 앱에 적용하지 않습니다.",
         "collapsedByDefault": true
+      },
+      {
+        "type": "switch",
+        "id": "address_c_conversion",
+        "label": "도로명 → 법정동 변환",
+        "default": true,
+        "help": "도로명·역·법정구역 변환 및 중복주소 판별을 함께 사용합니다. 모든 프로필의 해당 앱 계열에 즉시 저장됩니다. 전체 지역주소 인식 OFF이면 실행되지 않습니다.",
+        "addressFeature": "conversion",
+        "addressPackages": [
+          "com.callmanerdriver2sharp1",
+          "dev.viperlab.ninjamock.callmaner",
+          "com.callmanerdriver2sharp2",
+          "com.callmanerdriver2sharp3",
+          "com.callmanerdriver2sharp4"
+        ]
       },
       {
         "type": "switch",
@@ -206,6 +256,34 @@
         "label": "로지",
         "help": "이 그룹의 표시 대상 기능을 설정합니다. 예: 예약 허용 OFF, 수수료 20%, 보험료 1,000원. 시간당 효율 없이 금액 기준 선택 옵션은 지원되는 두 앱 계열에서만 작동합니다.",
         "collapsedByDefault": true
+      },
+      {
+        "type": "switch",
+        "id": "address_d_conversion",
+        "label": "도로명 → 법정동 변환",
+        "default": true,
+        "help": "도로명·역·법정구역 변환 및 중복주소 판별을 함께 사용합니다. 모든 프로필의 해당 앱 계열에 즉시 저장됩니다. 전체 지역주소 인식 OFF이면 실행되지 않습니다.",
+        "addressFeature": "conversion",
+        "addressPackages": [
+          "com.logisoft.Logi4",
+          "dev.viperlab.ninjamock.logi",
+          "com.logisoft.Logi5",
+          "com.logisoft.Logi6"
+        ]
+      },
+      {
+        "type": "switch",
+        "id": "address_d_estimate",
+        "label": "도착지 예상시간",
+        "default": true,
+        "help": "현재 GPS 위치에서 도착지까지의 직선거리를 보정계수와 평균 이동속도로 계산합니다. 시간당 효율 계산에는 앱에 표시된 출발지 거리 × 기존 1km당 이동시간을 추가합니다. OFF이면 신규 예상시간을 계산하지 않습니다.",
+        "addressFeature": "estimate",
+        "addressPackages": [
+          "com.logisoft.Logi4",
+          "dev.viperlab.ninjamock.logi",
+          "com.logisoft.Logi5",
+          "com.logisoft.Logi6"
+        ]
       },
       {
         "type": "switch",
@@ -291,22 +369,20 @@
       "fareOnlyToggleLabel": "",
       "fareOnlyToggleHelp": "",
       "hideRouteTimeToggleLabel": "예상 도착시간 표시 (기본 OFF)",
-      "hideRouteTimeToggleHelp": "ON: 예측한 이동시간을 표시합니다. 예: 주소와 시간 정보가 충분하면 “예상 35분”, 추정만 가능하면 “추정 35분”. OFF는 화면 안내만 숨기고 내부 계산은 바꾸지 않습니다.",
+      "hideRouteTimeToggleHelp": "ON: 현재 GPS 위치에서 도착지까지의 신규 주소 DB 기반 예상시간을 표시합니다. 도착지 예상시간 기능이 켜져 있고 GPS와 도착지 좌표가 확인된 경우만 표시합니다. OFF는 표시만 숨깁니다.",
       "expandOfferToggleLabel": "콜 자동 확대 (기본 ON)",
       "expandOfferToggleHelp": "자동·반자동 진행 시 항목의 상세 화면을 자동으로 확대할지 결정합니다. 예: ON이면 상세 진입 후 확대를 시도합니다. OFF라도 사용자는 수동 확대할 수 있습니다.",
       "roadDongDisplayToggleLabel": "도로명 주소의 변환 동 표시 (기본 OFF)",
-      "roadDongDisplayToggleHelp": "ON: 도로명주소가 하나의 지역에 명확하게 연결되면 동 이름을 보여줍니다. 예: 유일하게 확인된 동 이름만 표시하며, 중복·불확실한 후보를 확정 주소처럼 표시하지 않습니다.",
+      "roadDongDisplayToggleHelp": "ON: 도착지 도로명이 신규 지역 주소 DB에서 법정동·읍·면·리로 변환된 경우에만 이름을 표시합니다. 출발지와 기존 법정구역명·역명에는 중복 표시하지 않습니다. 주소 변환 또는 전체 DB가 꺼져 있으면 표시하지 않습니다.",
       "hourlyDisplayGroupTitle": "분할 화면 시간당 효율 표시",
-      "hourlyDisplayGroupHelp": "효율 수치와 예상시간·지역·주소 안내의 화면 표시를 조정합니다. 예: 네 가지 세부 옵션을 모두 OFF로 해도 내부 계산 규칙은 변경되지 않습니다.",
+      "hourlyDisplayGroupHelp": "효율 수치와 신규 예상시간·법정구역의 화면 표시를 조정합니다. 표시를 OFF해도 계산 규칙은 변경되지 않습니다.",
       "allRegionsHourlyToggleLabel": "모든 지역 시간당 효율 표시 (기본 OFF)",
       "allRegionsHourlyToggleHelp": "ON: 등록된 지역 그룹에 포함되지 않는 목적지도 계산 가능하면 효율을 표시합니다. 예: 등록 지역 외 목적지라도 시간과 요금이 있으면 금액/시간 표시. 자동 실행 가능 여부는 달라지지 않습니다.",
-      "missingInfoToggleLabel": "지역정보 부족 표시 (기본 OFF)",
-      "missingInfoToggleHelp": "ON: 이동시간 계산에 필요한 지역정보를 확인하지 못하면 안내 문구를 표시합니다. 예: 도착지를 지역으로 판별할 수 없으면 “정보부족”. OFF는 문구만 숨깁니다.",
       "splitButtonSizeHelp": "기본 26dp, 최대 44dp입니다. 예: 기본 26dp로 쓰다가 버튼이 작으면 32dp로 변경하세요. 기존에 직접 저장한 버튼 크기는 유지됩니다.",
       "promptExtraHelp": "ON: 프로필 선택 시 최대 거리와 1km당 이동시간을 추가 입력합니다. 예: 출발지까지 최대 5km 설정. OFF: 기존 저장값으로 바로 적용합니다.",
       "pinchAutoHelp": "ON: 외부 JSON에 사용 가능 대상으로 등록된 경우에만 자동 확대합니다. 예: 상세 화면을 열면 지정된 화면에서만 자동 확대를 시도합니다. OFF: 수동 확대는 그대로 사용할 수 있습니다.",
       "openRuleMaximumTripHours": "최대 예상 운행시간 (시간)",
-      "openRuleMaximumTripHoursHelp": "출발지에서 도착지까지의 예상 운행시간 상한입니다. 픽업시간은 이 상한에서 제외하지만 실제 시간당 효율 계산에는 더합니다. 예: 2시간 설정 시 운행 110분은 허용, 130분은 제외합니다. 기본 999시간은 사실상 전국 제한 없음입니다. 운행시간을 확인할 수 없으면 제한을 검증하지 못합니다.",
+      "openRuleMaximumTripHoursHelp": "예상 운행시간 상한입니다. 앱 제공 예상시간을 사용하거나 신규 좌표 기반 기능에서는 현재 GPS 위치에서 도착지까지의 예상시간을 사용합니다. 출발지까지의 별도 이동시간은 이 상한에서 제외하지만 시간당 효율에는 더합니다. 예: 2시간 설정 시 예상시간 110분은 허용, 130분은 제외합니다. 기본 999시간은 사실상 제한 없음입니다. 예상시간을 확인할 수 없으면 제한을 검증하지 못합니다.",
       "openRuleExcludedKeywords": "금지어 (쉼표 또는 줄바꿈으로 구분)",
       "openRuleExcludedKeywordsHelp": "지역명 없이 조건으로 선택할 때 도착지에 이 문구가 하나라도 포함되면 제외합니다. 지역 그룹 금지어와 동일하게 띄어쓰기를 무시합니다. 예: 중앙 시장, 산업단지를 입력하면 중앙시장 또는 산업 단지가 포함된 도착지를 제외합니다. 다른 지역 그룹의 조건은 바꾸지 않습니다.",
       "successVibrationLabel": "자동 처리 성공 시 진동",
@@ -342,9 +418,9 @@
       },
       "roadToDong": {
         "version": 1,
-        "enabled": false,
+        "enabled": true,
         "mode": "representative",
-        "allowProfileDisplay": false,
+        "allowProfileDisplay": true,
         "originLabelPrefix": "출 ",
         "destinationLabelPrefix": "도 ",
         "displaySeparator": " · "
@@ -363,9 +439,9 @@
       },
       "roadToDong": {
         "version": 1,
-        "enabled": false,
+        "enabled": true,
         "mode": "representative",
-        "allowProfileDisplay": false,
+        "allowProfileDisplay": true,
         "originLabelPrefix": "출 ",
         "destinationLabelPrefix": "도 ",
         "displaySeparator": " · "
@@ -531,9 +607,9 @@
       },
       "roadToDong": {
         "version": 1,
-        "enabled": false,
+        "enabled": true,
         "mode": "representative",
-        "allowProfileDisplay": false,
+        "allowProfileDisplay": true,
         "originLabelPrefix": "출 ",
         "destinationLabelPrefix": "도 ",
         "displaySeparator": " · "
@@ -552,9 +628,9 @@
       },
       "roadToDong": {
         "version": 1,
-        "enabled": false,
+        "enabled": true,
         "mode": "representative",
-        "allowProfileDisplay": false,
+        "allowProfileDisplay": true,
         "originLabelPrefix": "출 ",
         "destinationLabelPrefix": "도 ",
         "displaySeparator": " · "
@@ -573,9 +649,9 @@
       },
       "roadToDong": {
         "version": 1,
-        "enabled": false,
+        "enabled": true,
         "mode": "representative",
-        "allowProfileDisplay": false,
+        "allowProfileDisplay": true,
         "originLabelPrefix": "출 ",
         "destinationLabelPrefix": "도 ",
         "displaySeparator": " · "
@@ -930,7 +1006,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -1040,9 +1121,9 @@
           },
           "roadToDong": {
             "version": 1,
-            "enabled": false,
+            "enabled": true,
             "mode": "representative",
-            "allowProfileDisplay": false,
+            "allowProfileDisplay": true,
             "originLabelPrefix": "출 ",
             "destinationLabelPrefix": "도 ",
             "displaySeparator": " · "
@@ -1111,7 +1192,8 @@
             "recommended_card",
             "direct_single",
             "direct_detail"
-          ]
+          ],
+          "visualRowContainers": true
         },
         "com.tmapmobility.drive.driver": {
           "enabled": true,
@@ -1241,7 +1323,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -1351,9 +1438,9 @@
           },
           "roadToDong": {
             "version": 1,
-            "enabled": false,
+            "enabled": true,
             "mode": "representative",
-            "allowProfileDisplay": false,
+            "allowProfileDisplay": true,
             "originLabelPrefix": "출 ",
             "destinationLabelPrefix": "도 ",
             "displaySeparator": " · "
@@ -1440,7 +1527,8 @@
                 {
                   "kind": "towing",
                   "contains": [
-                    "탁송"
+                    "탁송",
+                    "확탁"
                   ]
                 },
                 {
@@ -1467,7 +1555,7 @@
               "multiplier": 1000,
               "rawSuffix": "ⓚ"
             },
-            "statusRegex": "^(?:즉시출발|즉후|예약배차|예약|우선배차|자동배차|선착순|대기|빠른배차|배차)(?:\\s|\\b|\\s*[/|])|^\\s*/.*(?:현금|카드)",
+            "statusRegex": "^\\s*(?:즉시출발|즉후|예약배차|예약|우선배차|자동배차|선착순|대기|빠른배차|배차)(?:\\s*[/|]\\s*)?$|^\\s*/\\s*(?:현금|카드)\\s*$",
             "paymentLabels": [
               "현금",
               "카드",
@@ -1489,7 +1577,18 @@
               "destinationHeaderId": "header3",
               "minVisibleHeight": 45
             },
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -1633,59 +1732,8 @@
             "showDurationIndependently": true,
             "durationDisplayPrefix": "예상 ",
             "durationDisplaySuffix": "분",
-            "estimateFromRegionNames": true,
-            "minimumEstimatedMinutes": 10,
-            "ambiguousRoadHourlySelection": {
-              "enabled": true,
-              "priorityBands": [
-                {
-                  "minimumRate": 25000,
-                  "maximumRate": 30000
-                },
-                {
-                  "minimumRate": 30000,
-                  "maximumRate": 35000
-                },
-                {
-                  "minimumRate": 20000,
-                  "maximumRate": 25000
-                },
-                {
-                  "minimumRate": 35000,
-                  "maximumRate": 40000
-                },
-                {
-                  "minimumRate": 15000,
-                  "maximumRate": 20000
-                },
-                {
-                  "minimumRate": 40000,
-                  "maximumRate": 50000
-                },
-                {
-                  "minimumRate": 10000,
-                  "maximumRate": 15000
-                },
-                {
-                  "minimumRate": 50000,
-                  "maximumRate": 100000
-                }
-              ],
-              "outOfRangeBand": {
-                "enabled": true,
-                "priority": 9,
-                "sort": "hourly_ascending"
-              }
-            },
-            "useInferredDurationForRateCheck": true,
-            "addressCandidateResolution": {
-              "version": 1,
-              "enabled": true,
-              "source": "verifiedV3LocalityNames",
-              "maxCandidates": 16,
-              "allowAmbiguousDongBandRanking": true,
-              "pickupTimeInGeographicRanking": false
-            }
+            "minimumEstimatedMinutes": 1,
+            "source": "regionalCoordinates"
           },
           "structuralListDetection": {
             "enabled": true,
@@ -1830,7 +1878,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -1888,7 +1941,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -2093,7 +2146,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2203,9 +2261,9 @@
           },
           "roadToDong": {
             "version": 1,
-            "enabled": false,
+            "enabled": true,
             "mode": "representative",
-            "allowProfileDisplay": false,
+            "allowProfileDisplay": true,
             "originLabelPrefix": "출 ",
             "destinationLabelPrefix": "도 ",
             "displaySeparator": " · "
@@ -2325,7 +2383,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2430,13 +2493,14 @@
           },
           "roadToDong": {
             "version": 1,
-            "enabled": false,
+            "enabled": true,
             "mode": "representative",
-            "allowProfileDisplay": false,
+            "allowProfileDisplay": true,
             "originLabelPrefix": "출 ",
             "destinationLabelPrefix": "도 ",
             "displaySeparator": " · "
-          }
+          },
+          "visualRowContainers": true
         },
         "dev.viperlab.ninjamock.tmap": {
           "enabled": true,
@@ -2566,7 +2630,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -2676,9 +2745,9 @@
           },
           "roadToDong": {
             "version": 1,
-            "enabled": false,
+            "enabled": true,
             "mode": "representative",
-            "allowProfileDisplay": false,
+            "allowProfileDisplay": true,
             "originLabelPrefix": "출 ",
             "destinationLabelPrefix": "도 ",
             "displaySeparator": " · "
@@ -2764,7 +2833,18 @@
               "amount",
               "distance"
             ],
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -2902,59 +2982,8 @@
             "showDurationIndependently": true,
             "durationDisplayPrefix": "예상 ",
             "durationDisplaySuffix": "분",
-            "estimateFromRegionNames": true,
-            "minimumEstimatedMinutes": 10,
-            "ambiguousRoadHourlySelection": {
-              "enabled": true,
-              "priorityBands": [
-                {
-                  "minimumRate": 25000,
-                  "maximumRate": 30000
-                },
-                {
-                  "minimumRate": 30000,
-                  "maximumRate": 35000
-                },
-                {
-                  "minimumRate": 20000,
-                  "maximumRate": 25000
-                },
-                {
-                  "minimumRate": 35000,
-                  "maximumRate": 40000
-                },
-                {
-                  "minimumRate": 15000,
-                  "maximumRate": 20000
-                },
-                {
-                  "minimumRate": 40000,
-                  "maximumRate": 50000
-                },
-                {
-                  "minimumRate": 10000,
-                  "maximumRate": 15000
-                },
-                {
-                  "minimumRate": 50000,
-                  "maximumRate": 100000
-                }
-              ],
-              "outOfRangeBand": {
-                "enabled": true,
-                "priority": 9,
-                "sort": "hourly_ascending"
-              }
-            },
-            "useInferredDurationForRateCheck": true,
-            "addressCandidateResolution": {
-              "version": 1,
-              "enabled": true,
-              "source": "verifiedV3LocalityNames",
-              "maxCandidates": 16,
-              "allowAmbiguousDongBandRanking": true,
-              "pickupTimeInGeographicRanking": false
-            }
+            "minimumEstimatedMinutes": 1,
+            "source": "regionalCoordinates"
           },
           "fareOnlySupported": true,
           "roadToDong": {
@@ -3060,7 +3089,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3272,7 +3306,12 @@
               "destination",
               "amount",
               "distance"
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3476,7 +3515,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3534,7 +3578,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -3752,7 +3796,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -3810,7 +3859,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -3968,7 +4017,8 @@
                 {
                   "kind": "towing",
                   "contains": [
-                    "탁송"
+                    "탁송",
+                    "확탁"
                   ]
                 },
                 {
@@ -3995,7 +4045,7 @@
               "multiplier": 1000,
               "rawSuffix": "ⓚ"
             },
-            "statusRegex": "^(?:즉시출발|즉후|예약배차|예약|우선배차|자동배차|선착순|대기|빠른배차|배차)(?:\\s|\\b|\\s*[/|])|^\\s*/.*(?:현금|카드)",
+            "statusRegex": "^\\s*(?:즉시출발|즉후|예약배차|예약|우선배차|자동배차|선착순|대기|빠른배차|배차)(?:\\s*[/|]\\s*)?$|^\\s*/\\s*(?:현금|카드)\\s*$",
             "paymentLabels": [
               "현금",
               "카드",
@@ -4017,7 +4067,18 @@
               "destinationHeaderId": "header3",
               "minVisibleHeight": 45
             },
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -4161,59 +4222,8 @@
             "showDurationIndependently": true,
             "durationDisplayPrefix": "예상 ",
             "durationDisplaySuffix": "분",
-            "estimateFromRegionNames": true,
-            "minimumEstimatedMinutes": 10,
-            "ambiguousRoadHourlySelection": {
-              "enabled": true,
-              "priorityBands": [
-                {
-                  "minimumRate": 25000,
-                  "maximumRate": 30000
-                },
-                {
-                  "minimumRate": 30000,
-                  "maximumRate": 35000
-                },
-                {
-                  "minimumRate": 20000,
-                  "maximumRate": 25000
-                },
-                {
-                  "minimumRate": 35000,
-                  "maximumRate": 40000
-                },
-                {
-                  "minimumRate": 15000,
-                  "maximumRate": 20000
-                },
-                {
-                  "minimumRate": 40000,
-                  "maximumRate": 50000
-                },
-                {
-                  "minimumRate": 10000,
-                  "maximumRate": 15000
-                },
-                {
-                  "minimumRate": 50000,
-                  "maximumRate": 100000
-                }
-              ],
-              "outOfRangeBand": {
-                "enabled": true,
-                "priority": 9,
-                "sort": "hourly_ascending"
-              }
-            },
-            "useInferredDurationForRateCheck": true,
-            "addressCandidateResolution": {
-              "version": 1,
-              "enabled": true,
-              "source": "verifiedV3LocalityNames",
-              "maxCandidates": 16,
-              "allowAmbiguousDongBandRanking": true,
-              "pickupTimeInGeographicRanking": false
-            }
+            "minimumEstimatedMinutes": 1,
+            "source": "regionalCoordinates"
           },
           "structuralListDetection": {
             "enabled": true,
@@ -4298,7 +4308,8 @@
                 {
                   "kind": "towing",
                   "contains": [
-                    "탁송"
+                    "탁송",
+                    "확탁"
                   ]
                 },
                 {
@@ -4325,7 +4336,7 @@
               "multiplier": 1000,
               "rawSuffix": "ⓚ"
             },
-            "statusRegex": "^(?:즉시출발|즉후|예약배차|예약|우선배차|자동배차|선착순|대기|빠른배차|배차)(?:\\s|\\b|\\s*[/|])|^\\s*/.*(?:현금|카드)",
+            "statusRegex": "^\\s*(?:즉시출발|즉후|예약배차|예약|우선배차|자동배차|선착순|대기|빠른배차|배차)(?:\\s*[/|]\\s*)?$|^\\s*/\\s*(?:현금|카드)\\s*$",
             "paymentLabels": [
               "현금",
               "카드",
@@ -4347,7 +4358,18 @@
               "destinationHeaderId": "header3",
               "minVisibleHeight": 45
             },
-            "footerText": "근처기사님수"
+            "footerText": "근처기사님수",
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            },
+            "footerAliases": [
+              "근처 기사님수",
+              "근처기사님수",
+              "거부오더",
+              "거부 오더"
+            ]
           },
           "selectionRules": {
             "version": 1,
@@ -4491,59 +4513,8 @@
             "showDurationIndependently": true,
             "durationDisplayPrefix": "예상 ",
             "durationDisplaySuffix": "분",
-            "estimateFromRegionNames": true,
-            "minimumEstimatedMinutes": 10,
-            "ambiguousRoadHourlySelection": {
-              "enabled": true,
-              "priorityBands": [
-                {
-                  "minimumRate": 25000,
-                  "maximumRate": 30000
-                },
-                {
-                  "minimumRate": 30000,
-                  "maximumRate": 35000
-                },
-                {
-                  "minimumRate": 20000,
-                  "maximumRate": 25000
-                },
-                {
-                  "minimumRate": 35000,
-                  "maximumRate": 40000
-                },
-                {
-                  "minimumRate": 15000,
-                  "maximumRate": 20000
-                },
-                {
-                  "minimumRate": 40000,
-                  "maximumRate": 50000
-                },
-                {
-                  "minimumRate": 10000,
-                  "maximumRate": 15000
-                },
-                {
-                  "minimumRate": 50000,
-                  "maximumRate": 100000
-                }
-              ],
-              "outOfRangeBand": {
-                "enabled": true,
-                "priority": 9,
-                "sort": "hourly_ascending"
-              }
-            },
-            "useInferredDurationForRateCheck": true,
-            "addressCandidateResolution": {
-              "version": 1,
-              "enabled": true,
-              "source": "verifiedV3LocalityNames",
-              "maxCandidates": 16,
-              "allowAmbiguousDongBandRanking": true,
-              "pickupTimeInGeographicRanking": false
-            }
+            "minimumEstimatedMinutes": 1,
+            "source": "regionalCoordinates"
           },
           "structuralListDetection": {
             "enabled": true,
@@ -4688,7 +4659,12 @@
                 "amountId": "tvPriceThree",
                 "durationId": "tvCarTimeThree"
               }
-            ]
+            ],
+            "adaptiveGeometry": {
+              "version": 1,
+              "referenceWidth": 1074,
+              "referenceHeight": 2102
+            }
           },
           "selectionRules": {
             "version": 1,
@@ -4746,7 +4722,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -5056,5 +5032,5 @@
     "manualLimit": 10,
     "periodFactor": 60
   },
-  "version": "1.0.189"
+  "version": "1.0.241"
 }
