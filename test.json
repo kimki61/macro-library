@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "name": "test2",
+  "name": "test",
   "targetPackage": "*",
   "priority": 30,
   "variables": [
@@ -1527,7 +1527,8 @@
                 {
                   "kind": "towing",
                   "contains": [
-                    "탁송"
+                    "탁송",
+                    "확탁"
                   ]
                 },
                 {
@@ -1940,7 +1941,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -3577,7 +3578,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -3858,7 +3859,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -4016,7 +4017,8 @@
                 {
                   "kind": "towing",
                   "contains": [
-                    "탁송"
+                    "탁송",
+                    "확탁"
                   ]
                 },
                 {
@@ -4306,7 +4308,8 @@
                 {
                   "kind": "towing",
                   "contains": [
-                    "탁송"
+                    "탁송",
+                    "확탁"
                   ]
                 },
                 {
@@ -4719,7 +4722,7 @@
               },
               {
                 "field": "firstText",
-                "pattern": "톨포|탁송|전기차",
+                "pattern": "톨포|탁송|확탁|전기차",
                 "settingKey": "cm_towing_allow",
                 "default": false,
                 "blockWhen": false
@@ -5029,5 +5032,5 @@
     "manualLimit": 10,
     "periodFactor": 60
   },
-  "version": "1.0.242"
+  "version": "1.0.241"
 }
