@@ -48,7 +48,7 @@ jobs:
               rel = file.relative_to(root)
               if any(part.startswith('.') or part == '_site' for part in rel.parts):
                   continue
-              if file.name.lower() == 'catalog.json' or file.is_symlink():
+              if file.name.lower() in ('catalog.json', 'catalog-v2.json') or file.is_symlink():
                   continue
 
               data_bytes = file.read_bytes()
@@ -66,6 +66,19 @@ jobs:
                               return str(value).strip()
                   return default
 
+              declared_kind = obj.get('kind') if isinstance(obj, dict) else None
+              if declared_kind == 'analysisProfile':
+                  if (obj.get('moduleVersion') != 1 or obj.get('schema') != 1
+                          or not isinstance(obj.get('name'), str)
+                          or not isinstance(obj.get('version'), str)):
+                      print(f'Skipping unsupported analysis profile: {rel}')
+                      continue
+                  kind = 'analysisProfile'
+              elif declared_kind == 'regionProfile' and obj.get('moduleVersion') == 1:
+                  kind = 'regionProfile'
+              else:
+                  kind = 'macro'
+
               dest = output / rel
               dest.parent.mkdir(parents=True, exist_ok=True)
               dest.write_bytes(data_bytes)
@@ -77,19 +90,26 @@ jobs:
                   'category': rel.parent.as_posix() if rel.parent != Path('.') else '전체',
                   'url': base_url + quote(rel.as_posix(), safe='/'),
                   'sha256': hashlib.sha256(data_bytes).hexdigest(),
-                  'kind': 'regionProfile' if isinstance(obj, dict) and obj.get('kind') == 'regionProfile' and obj.get('moduleVersion') == 1 else 'macro'
+                  'kind': kind
               })
 
-          catalog = {'catalogVersion': 1, 'repository': f'{owner}/{repo}', 'items': items}
+          # Preserve the original catalog for older clients that reject unknown kinds.
+          legacy = [item for item in items if item['kind'] != 'analysisProfile']
+          catalog = {'catalogVersion': 1, 'repository': f'{owner}/{repo}', 'items': legacy}
+          extended = {'catalogVersion': 1, 'repository': f'{owner}/{repo}', 'items': items}
           (output / 'catalog.json').write_text(
               json.dumps(catalog, ensure_ascii=False, indent=2), encoding='utf-8'
+          )
+          (output / 'catalog-v2.json').write_text(
+              json.dumps(extended, ensure_ascii=False, indent=2), encoding='utf-8'
           )
           (output / 'index.html').write_text(
               '<!doctype html><html lang="ko"><meta charset="utf-8">'
               '<title>JSON Macro Library</title>'
               '<body><h1>JSON Macro Library</h1>'
               '<p>Published JSON files: ' + str(len(items)) + '</p>'
-              '<p><a href="catalog.json">Open catalog.json</a></p></body></html>',
+              '<p><a href="catalog.json">Open catalog.json</a></p>'
+              '<p><a href="catalog-v2.json">Open catalog-v2.json</a></p></body></html>',
               encoding='utf-8'
           )
           print(f'Published {len(items)} valid JSON file(s).')
